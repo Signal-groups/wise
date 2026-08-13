@@ -16,7 +16,6 @@
 const EMAIL_TO = 'jinwoo8506@gmail.com';
 const SPREADSHEET_ID = '1ad0oB28CHDSxhzmG1LkyE75zvczp8K7b9fjPnOogPGc';
 
-const TELEGRAM_TOKEN = '8652544241:AAEiwI3_qEnPGmgc8YluREw-LAjNBnXXaNo';
 const TELEGRAM_CHAT_ID = '8712434989';
 
 // 메인 진입점
@@ -60,6 +59,8 @@ function formatPhone(value) {
 
 // 텔레그램 발송
 function sendTelegram(text) {
+  const TELEGRAM_TOKEN = PropertiesService.getScriptProperties().getProperty('TELEGRAM_BOT_TOKEN');
+  if (!TELEGRAM_TOKEN) throw new Error('스크립트 속성에 TELEGRAM_BOT_TOKEN을 입력하세요.');
   const url = 'https://api.telegram.org/bot' + TELEGRAM_TOKEN + '/sendMessage';
   UrlFetchApp.fetch(url, {
     method: 'post',

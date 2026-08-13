@@ -1,5 +1,7 @@
 const CONFIG = {
-  googleAppsScriptUrl: "https://script.google.com/macros/s/AKfycbx_acqxXYQmUY9n-TgsVYBXscE0o3iq4VGQh1dC7opSAqhtbJZhCdy8kRYFqZB_-T8Now/exec"
+  googleAppsScriptUrl: "https://script.google.com/macros/s/AKfycbxSI6a82YhBdLoE3lekYihAt2B-MU0bwFUQM5qOb9Lwn8IquOjpa2sdn9SahPjkEics/exec",
+  sourceCode: "BJW-HOME-001",
+  pageId: "bjw-wise-home"
 };
 
 const introLoader = document.getElementById("introLoader");
@@ -155,6 +157,20 @@ async function submitLead(form) {
   }
 
   const payload = {
+    schema_version: "1.0",
+    source_code: CONFIG.sourceCode,
+    page_id: CONFIG.pageId,
+    page_type: legacyType === "recruit" ? "RECRUIT" : "PERSONAL_HOME",
+    platform: "website",
+    customer_name: name,
+    region: form.elements.region?.value.trim() || form.elements.loc?.value.trim() || "미입력",
+    privacy_agreed: privacy === true,
+    request_type: legacyType,
+    consultation_type: formType,
+    experience: form.elements.exp?.value || "",
+    landing_page: location.pathname,
+    landing_url: location.href,
+    referrer: document.referrer,
     createdAt: new Date().toISOString(),
     timestamp: new Date().toLocaleString("ko-KR"),
     brand: "현명한 보험",
@@ -190,7 +206,10 @@ async function submitLead(form) {
     localStorage.setItem("wise-insurance-last-lead", JSON.stringify(payload));
     await fetch(CONFIG.googleAppsScriptUrl, {
       method: "POST",
-      body: JSON.stringify(payload)
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      keepalive: true
     });
     form.reset();
     updateCoverageComment();
