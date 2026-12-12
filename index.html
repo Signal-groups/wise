@@ -10,38 +10,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gugi&family=Montserrat:wght@500;800&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <div class="intro-loader" id="introLoader" aria-label="현명한 보험 인트로">
-    <div class="intro-grid">
-      <div class="intro-tile tile-1">
-        <span>01</span>
-        <strong>보험상담</strong>
+<body class="home-page">
+  <div class="intro-loader" id="introLoader" aria-label="현명한 보험 인트로" role="dialog" aria-modal="true">
+    <div class="intro-noise" aria-hidden="true"></div>
+    <div class="intro-orbit" aria-hidden="true">
+      <span class="orbit-ring"></span>
+      <span class="orbit-needle"></span>
+      <span class="orbit-point"></span>
+    </div>
+    <div class="intro-copy">
+      <p>WISE INSURANCE · BAE JINWOO</p>
+      <div class="intro-words" aria-label="묻고, 읽고, 방향을 잡다">
+        <span>묻고.</span>
+        <span>읽고.</span>
+        <strong>방향을 잡다.</strong>
       </div>
-      <div class="intro-tile tile-3">
-        <span>03</span>
-        <strong>코칭</strong>
-      </div>
-      <div class="intro-tile tile-4">
-        <span>04</span>
-        <strong>자동화</strong>
-      </div>
-      <div class="intro-tile tile-2">
-        <span>02</span>
-        <strong>입사문의</strong>
-      </div>
-      <div class="intro-final">
-        <div class="final-copy">
-          <div class="final-row">
-            <span class="final-line line-a">보험을 넘어</span>
-            <span class="final-line line-b">금융의 모든 것</span>
-          </div>
-          <div class="final-slam-wrap">
-            <span class="final-line line-slam">현명한 보험</span>
-          </div>
-          <span class="final-sub">WISE INSURANCE</span>
-        </div>
+      <div class="intro-brandline">
+        <b>현명한 보험</b>
+        <span>보험을 넘어, 금융의 모든 것</span>
       </div>
     </div>
+    <div class="intro-progress" aria-hidden="true"><span></span></div>
+    <button class="intro-skip" type="button" data-intro-skip>SKIP <span>↗</span></button>
   </div>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="현명한 보험 홈">
@@ -61,10 +51,12 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="hero-index" aria-hidden="true">01</span>
+      <span class="hero-side-label" aria-hidden="true">YOUR FINANCIAL COMPASS</span>
       <div class="hero-copy">
-        <p class="eyebrow">BAE JINWOO · WISE INSURANCE</p>
-        <h1>보험은 편하게 묻고,<br>방향은 현명하게 잡습니다.</h1>
+        <p class="eyebrow"><span></span> BAE JINWOO · WISE INSURANCE</p>
+        <h1 id="hero-title">보험은 편하게 묻고,<br>방향은 <em>현명하게</em><br>잡습니다.</h1>
         <p class="lead">보험 상담부터 세일즈 코칭, 입사 문의, 인슈런스 매니져 프로그램까지. 고객과 설계사 모두에게 필요한 기준을 쉽게 정리합니다.</p>
         <div class="hero-actions">
           <a class="btn primary" href="insurance.html">보험 상담</a>
@@ -79,10 +71,17 @@
       </div>
       <div class="hero-photo">
         <img src="assets/images/profile.png" alt="배진우 프로필 사진">
+        <div class="photo-stamp" aria-hidden="true">
+          <span>현명한 기준</span>
+          <b>BAE<br>JINWOO</b>
+        </div>
+      </div>
+      <div class="hero-ticker" aria-hidden="true">
+        <div>INSURANCE CONSULTING <span>◆</span> SALES COACHING <span>◆</span> FINANCIAL DIRECTION <span>◆</span> INSURANCE MANAGER <span>◆</span> INSURANCE CONSULTING <span>◆</span> SALES COACHING <span>◆</span> FINANCIAL DIRECTION <span>◆</span> INSURANCE MANAGER <span>◆</span></div>
       </div>
     </section>
 
-    <section class="quick-grid">
+    <section class="quick-grid" aria-label="주요 서비스">
       <a class="quick-card" href="insurance.html">
         <span>보험 상담</span>
         <strong>내 보장 체크</strong>
@@ -105,10 +104,10 @@
       </a>
     </section>
 
-    <section class="section about">
+    <section class="section about" aria-labelledby="about-title">
       <div>
-        <p class="section-kicker">ABOUT</p>
-        <h2>배진우</h2>
+        <p class="section-kicker">02 · ABOUT</p>
+        <h2 id="about-title">배진우</h2>
         <p class="section-lead">보험을 어렵게 설명하기보다, 고객이 스스로 이해하고 결정할 수 있도록 돕습니다. 설계사에게는 쉽게 배우고 오래 활용할 수 있는 영업 기준과 자동화 도구를 함께 전합니다.</p>
       </div>
       <div class="profile-panel">
@@ -119,7 +118,12 @@
       </div>
     </section>
 
-    <section class="section tone-grid">
+    <section class="section tone-section" aria-labelledby="standard-title">
+      <div class="tone-heading">
+        <p class="section-kicker">03 · HOW I WORK</p>
+        <h2 id="standard-title">어려운 보험을<br>쓰이는 기준으로.</h2>
+      </div>
+      <div class="tone-grid">
       <div class="tone-card">
         <span>보험 상담</span>
         <h3>편하게 물어보는 상담</h3>
@@ -134,6 +138,7 @@
         <span>프로그램</span>
         <h3>우리 모두를 위한 실무 도구</h3>
         <p>설계사의 시간을 아끼고 고객 관리를 놓치지 않도록 인슈런스 매니져를 현장 중심으로 활용합니다.</p>
+      </div>
       </div>
     </section>
 

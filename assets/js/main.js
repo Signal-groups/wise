@@ -8,20 +8,42 @@ const introLoader = document.getElementById("introLoader");
 if (introLoader) {
   const introKey = "wiseInsuranceIntroPlayed";
   const alreadyPlayed = sessionStorage.getItem(introKey) === "Y";
+  let introTimer;
+
+  const finishIntro = () => {
+    if (introLoader.classList.contains("hide")) return;
+    window.clearTimeout(introTimer);
+    introLoader.classList.add("is-leaving");
+    document.body.classList.remove("intro-active");
+    sessionStorage.setItem(introKey, "Y");
+    window.setTimeout(() => introLoader.classList.add("hide"), 620);
+  };
+
   if (alreadyPlayed) {
     introLoader.classList.add("hide");
   } else {
     document.body.classList.add("intro-active");
     window.addEventListener("load", () => {
-      // 줄1(1.8~2.4s) → 줄2(2.4~3.0s) → 정지(3.0~3.2s) → 줄3 상승(3.2~3.9s)
-      // → 0.5초 정지(3.9~4.4s) → 전체 페이드아웃(0.4s, CSS transition)
-      window.setTimeout(() => {
-        document.body.classList.remove("intro-active");
-        introLoader.classList.add("hide");
-        sessionStorage.setItem(introKey, "Y");
-      }, 4400);
+      introTimer = window.setTimeout(finishIntro, 3100);
     });
+    introLoader.querySelector("[data-intro-skip]")?.addEventListener("click", finishIntro);
   }
+}
+
+const revealTargets = document.querySelectorAll(".home-page .quick-card, .home-page .about > *, .home-page .tone-card, .home-page .tone-heading");
+if (revealTargets.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.14 });
+  revealTargets.forEach((element, index) => {
+    element.classList.add("scroll-reveal");
+    element.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 70}ms`);
+    revealObserver.observe(element);
+  });
 }
 
 const isMobile = window.matchMedia("(max-width: 768px)").matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
